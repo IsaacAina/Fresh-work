@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-title">
+        <h1>Task Dashboard</h1>
+        <p class="subtitle">Organize, track, and manage your daily tasks efficiently</p>
+      </div>
+      <button id="open-add-modal-btn" class="btn btn-primary">+ Add New Task</button>
+    </header>
+
+    <!-- Dashboard Statistics -->
+    <section class="stats-grid">
+      <div class="stat-card stat-total">
+        <div class="stat-icon">&#128203;</div>
+        <div class="stat-info">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total Tasks</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-icon">&#9203;</div>
+        <div class="stat-info">
+          <span class="stat-value" id="stat-pending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-completed">
+        <div class="stat-icon">&#9989;</div>
+        <div class="stat-info">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+
+      <div class="stat-card stat-rate">
+        <div class="stat-icon">&#128200;</div>
+        <div class="stat-info">
+          <span class="stat-value" id="stat-rate">0%</span>
+          <span class="stat-label">Completion Rate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar / Controls -->
+    <section class="controls-card">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search tasks by title or description..." />
+      </div>
+
+      <div class="filters-group">
+        <div class="filter-item">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="filter-priority">Priority</label>
+          <select id="filter-priority">
+            <option value="all">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Health">Health</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="sort-by">Sort By</label>
+          <select id="sort-by">
+            <option value="created-desc">Newest First</option>
+            <option value="created-asc">Oldest First</option>
+            <option value="due-asc">Due Date (Earliest)</option>
+            <option value="priority-desc">Priority (High to Low)</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button id="clear-completed-btn" class="btn btn-secondary">Clear Completed</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task List Container -->
+    <main class="tasks-section">
+      <div class="tasks-header">
+        <h2>Tasks (<span id="showing-count">0</span>)</h2>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">&#128269;</div>
+        <h3>No tasks found</h3>
+        <p>Try adjusting your search or filters, or add a new task to get started.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Task Modal -->
+  <div id="task-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New Task</h3>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+
+      <form id="task-form">
+        <input type="hidden" id="task-id" value="" />
+
+        <div class="form-group">
+          <label for="task-title-input">Task Title *</label>
+          <input type="text" id="task-title-input" placeholder="What needs to be done?" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-category-input">Category</label>
+            <select id="task-category-input">
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-priority-input">Priority</label>
+            <select id="task-priority-input">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task-duedate-input">Due Date</label>
+            <input type="date" id="task-duedate-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc-input">Description</label>
+          <textarea id="task-desc-input" rows="3" placeholder="Add additional details or notes..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
